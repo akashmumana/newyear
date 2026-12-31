@@ -1,0 +1,1329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — From Akash</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Great Vibes (Script), Playfair Display (Serif), Inter (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-mid: #141418;
+      --crimson: #c81d25;
+      --crimson-bright: #e63946;
+      --champagne: #e8dcc8;
+      --silver: #d4d8de;
+      --rosegold: #c99a83;
+      --gold: #eac672;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 22%, #18181f 0%, #111116 52%, #0a0a0c 100%);
+      color: #f3f4f6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Gentle Pendulum Sway Animations for Hanging Ornaments */
+    @keyframes swayLeft {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+
+    @keyframes swayRight {
+      0%, 100% { transform: rotate(2.5deg); }
+      50% { transform: rotate(-2.5deg); }
+    }
+
+    @keyframes swaySlow {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+
+    .pendulum-1 {
+      transform-origin: top center;
+      animation: swayLeft 5.8s ease-in-out infinite;
+    }
+
+    .pendulum-2 {
+      transform-origin: top center;
+      animation: swayRight 6.6s ease-in-out infinite;
+    }
+
+    .pendulum-3 {
+      transform-origin: top center;
+      animation: swaySlow 7.4s ease-in-out infinite;
+    }
+
+    .pendulum-4 {
+      transform-origin: top center;
+      animation: swayRight 5.2s ease-in-out infinite;
+    }
+
+    /* Subtle Champagne Shimmer for Hero Script */
+    @keyframes shimmerText {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .champagne-shimmer {
+      background: linear-gradient(120deg, #f3ebe0 0%, #d4d8de 35%, #e8dcc8 65%, #f9f5ef 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 7s ease-in-out infinite;
+    }
+
+    /* Crimson Glow Button */
+    .btn-crimson {
+      background: linear-gradient(135deg, #d62828 0%, #a4161a 100%);
+      box-shadow: 0 8px 28px rgba(200, 29, 37, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-crimson:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(230, 57, 70, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      filter: brightness(1.08);
+    }
+
+    .btn-crimson:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    /* Ambient Radial Spotlights */
+    .spotlight-hero {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(680px, 92vw);
+      height: 420px;
+      background: radial-gradient(circle, rgba(200, 29, 37, 0.14) 0%, rgba(232, 220, 200, 0.06) 42%, transparent 72%);
+      filter: blur(48px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spotlight-years {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(820px, 95vw);
+      height: 360px;
+      background: radial-gradient(circle, rgba(234, 198, 114, 0.12) 0%, rgba(200, 29, 37, 0.09) 45%, transparent 72%);
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 3D Interactive Personal Message Cards */
+    .card-scene {
+      perspective: 1200px;
+      height: 360px;
+    }
+
+    .card-tilt-wrapper {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    .card-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.78s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: pointer;
+    }
+
+    .card-flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      overflow: hidden;
+    }
+
+    .card-front {
+      background: linear-gradient(145deg, rgba(26, 26, 32, 0.88) 0%, rgba(14, 14, 18, 0.94) 100%);
+      border: 1px solid rgba(212, 216, 222, 0.22);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .card-front:hover {
+      border-color: rgba(200, 29, 37, 0.55);
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.75),
+        0 0 28px rgba(200, 29, 37, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #4b0c11 0%, #240b0e 45%, #121216 100%);
+      border: 1px solid rgba(201, 154, 131, 0.45);
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.7),
+        0 0 32px rgba(200, 29, 37, 0.22),
+        inset 0 1px 0 rgba(232, 220, 200, 0.2);
+    }
+
+    .corner-glint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.08), transparent 55%);
+    }
+
+    /* Compact 3D Year Mini-Cards (2026–2030) */
+    .year-scene {
+      perspective: 1000px;
+      height: 168px;
+    }
+
+    .year-tilt {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    .year-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.68s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: pointer;
+    }
+
+    .year-flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .year-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .year-front {
+      background: linear-gradient(145deg, rgba(26, 26, 32, 0.88) 0%, rgba(12, 12, 16, 0.95) 100%);
+      border: 1px solid rgba(212, 216, 222, 0.22);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .year-front:hover {
+      border-color: rgba(201, 154, 131, 0.65);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.7), 0 0 22px rgba(201, 154, 131, 0.18);
+    }
+
+    .year-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #3c0c11 0%, #1c0b0e 55%, #111115 100%);
+      border: 1px solid rgba(201, 154, 131, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(232, 220, 200, 0.18);
+    }
+
+    /* Featured 2027 Gold & Crimson Glow */
+    .year-card-featured .year-front {
+      background: linear-gradient(145deg, rgba(58, 16, 22, 0.92) 0%, rgba(20, 15, 17, 0.96) 60%, rgba(36, 28, 14, 0.92) 100%);
+      border: 1.5px solid rgba(234, 198, 114, 0.8);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(200, 29, 37, 0.4),
+        0 0 16px rgba(234, 198, 114, 0.28);
+    }
+
+    .year-card-featured .year-back {
+      background: linear-gradient(145deg, #5c1016 0%, #2d1b0c 55%, #14110c 100%);
+      border: 1.5px solid rgba(234, 198, 114, 0.85);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7), 0 0 26px rgba(234, 198, 114, 0.3);
+    }
+
+    /* Smooth Scroll Reveal Animation */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Toast notification */
+    #toast-box {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Animated Equalizer Bars for Friends Music Player */
+    @keyframes eqPulse {
+      0%, 100% { height: 22%; }
+      50% { height: 100%; }
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      height: 22%;
+      border-radius: 9999px;
+      background: linear-gradient(to top, #c81d25, #eac672);
+      transition: height 0.2s ease;
+    }
+
+    .eq-playing .eq-bar:nth-child(1) { animation: eqPulse 0.65s ease-in-out infinite 0s; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqPulse 0.55s ease-in-out infinite 0.18s; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqPulse 0.72s ease-in-out infinite 0.09s; }
+    .eq-playing .eq-bar:nth-child(4) { animation: eqPulse 0.5s ease-in-out infinite 0.28s; }
+
+    /* Responsive scaling for hanging decorations */
+    .hanging-layer {
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @media (max-width: 640px) {
+      .pine-branch {
+        width: 120px;
+        opacity: 0.78;
+      }
+      .ornament-desktop-only {
+        display: none;
+      }
+      .bauble-sm {
+        transform: scale(0.72);
+        transform-origin: top center;
+      }
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-red-800 selection:text-white">
+
+  <!-- Background Canvas for Twinkling Starlight, Falling Micro-Sparkles & Click-Anywhere Fireworks -->
+  <canvas id="festive-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Floating Friends Music Player Pill (Top-Right, NOT a Navigation Menu) -->
+  <div
+    id="friends-music-player"
+    class="fixed top-4 right-4 z-40 flex items-center gap-2.5 pl-2.5 pr-2 py-1.5 rounded-full bg-black/65 border border-[#c99a83]/35 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.65)]"
+    aria-label="Friends Music Player"
+  >
+    <!-- Play / Pause Button -->
+    <button
+      id="music-play-btn"
+      type="button"
+      aria-label="Play or pause friends song"
+      title="Play / Pause Friends Song"
+      class="w-8 h-8 rounded-full flex items-center justify-center bg-gradient-to-br from-[#d62828] to-[#8e1116] text-white hover:brightness-110 active:scale-95 transition cursor-pointer shadow-md shrink-0"
+    >
+      <svg id="music-icon-play" class="w-3.5 h-3.5 translate-x-[1px]" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      <svg id="music-icon-pause" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+      </svg>
+    </button>
+
+    <!-- Track Title & Mini Equalizer -->
+    <div class="flex items-center gap-2 min-w-0">
+      <div id="eq-bars" class="flex items-end gap-[2px] h-3.5 shrink-0" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+      <div class="flex flex-col leading-tight max-w-[115px] sm:max-w-[138px]">
+        <span class="text-[9px] uppercase tracking-[0.18em] text-[#c99a83] font-medium">Friends Song</span>
+        <span id="music-track-title" class="text-[11px] sm:text-xs font-medium text-[#f3ebe0] truncate">Warm Memories</span>
+      </div>
+    </div>
+
+    <!-- Next Track Button -->
+    <button
+      id="music-next-btn"
+      type="button"
+      aria-label="Next friends song"
+      title="Next Track"
+      class="w-7 h-7 rounded-full flex items-center justify-center bg-white/10 hover:bg-[#c81d25]/35 border border-white/15 text-[#e8dcc8] hover:border-[#eac672]/60 transition cursor-pointer shrink-0"
+    >
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Shared SVG Definitions for Glossy Baubles, Glitter & Frosted Pine -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <radialGradient id="crimsonBaubleGrad" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#ff5c67" />
+        <stop offset="32%" stop-color="#e63946" />
+        <stop offset="68%" stop-color="#b5121b" />
+        <stop offset="100%" stop-color="#5c070c" />
+      </radialGradient>
+
+      <radialGradient id="silverBaubleGrad" cx="35%" cy="30%" r="72%">
+        <stop offset="0%" stop-color="#f8fafc" />
+        <stop offset="35%" stop-color="#cbd5e1" />
+        <stop offset="72%" stop-color="#7c8594" />
+        <stop offset="100%" stop-color="#333842" />
+      </radialGradient>
+
+      <linearGradient id="roseGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#8c5e4b" />
+        <stop offset="40%" stop-color="#e6bca7" />
+        <stop offset="70%" stop-color="#c99a83" />
+        <stop offset="100%" stop-color="#754b39" />
+      </linearGradient>
+
+      <linearGradient id="pineSilverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f1f5f9" />
+        <stop offset="55%" stop-color="#94a3b8" />
+        <stop offset="100%" stop-color="#334155" />
+      </linearGradient>
+
+      <linearGradient id="snowflakeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="50%" stop-color="#cbd5e1" />
+        <stop offset="100%" stop-color="#64748b" />
+      </linearGradient>
+
+      <pattern id="baubleSnowPattern" width="26" height="26" patternUnits="userSpaceOnUse">
+        <g stroke="rgba(255,255,255,0.22)" stroke-width="0.9" fill="none">
+          <path d="M13 4v18M4 13h18M6.6 6.6l12.8 12.8M19.4 6.6L6.6 19.4" />
+          <circle cx="13" cy="13" r="2.2" fill="rgba(255,255,255,0.16)" stroke="none" />
+        </g>
+      </pattern>
+
+      <pattern id="silverGlitterPattern" width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="3" r="0.8" fill="rgba(255,255,255,0.75)" />
+        <circle cx="8" cy="2" r="0.6" fill="rgba(226,232,240,0.65)" />
+        <circle cx="5" cy="9" r="0.9" fill="rgba(255,255,255,0.8)" />
+        <circle cx="12" cy="7" r="0.7" fill="rgba(148,163,184,0.7)" />
+        <circle cx="10" cy="12" r="0.85" fill="rgba(255,255,255,0.7)" />
+        <circle cx="3" cy="13" r="0.5" fill="rgba(255,255,255,0.55)" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- Decorative Hanging Pine Branches & Festive Ornaments -->
+  <div class="hanging-layer fixed inset-x-0 top-0 w-full overflow-hidden h-[560px]">
+    <!-- Top-Left Frosted Silver Pine Branch -->
+    <svg class="pine-branch absolute -top-2 -left-4 w-48 sm:w-64 md:w-72 h-auto opacity-90 drop-shadow-[0_10px_25px_rgba(0,0,0,0.6)]" viewBox="0 0 280 230" fill="none">
+      <path d="M-10 -10 C40 35, 95 70, 175 95" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M15 0 C35 65, 55 120, 72 190" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M40 20 C85 35, 130 35, 200 28" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+      <g stroke="url(#pineSilverGrad)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M12 10 L36 -2 M12 10 L8 42 M26 22 L56 6 M26 22 L18 56 M42 35 L74 16 M42 35 L32 72 M58 48 L92 26 M58 48 L48 86 M76 58 L112 36 M76 58 L64 98 M95 68 L132 45 M95 68 L84 108 M115 76 L152 54 M115 76 L104 114 M135 83 L172 62 M135 83 L126 118 M156 90 L190 72 M156 90 L148 122 M175 95 L208 82 M175 95 L168 126" />
+        <path d="M24 38 L-4 58 M24 38 L52 56 M32 64 L2 88 M32 64 L64 82 M40 92 L12 120 M40 92 L74 112 M48 118 L22 148 M48 118 L82 138 M56 144 L32 174 M56 144 L88 164 M64 168 L44 198 M64 168 L94 188 M72 190 L58 218 M72 190 L96 212" />
+        <path d="M82 28 L102 4 M82 28 L108 46 M112 31 L132 6 M112 31 L138 50 M142 31 L164 6 M142 31 L166 52 M172 30 L196 8 M172 30 L198 50 M200 28 L226 12 M200 28 L224 46" />
+      </g>
+    </svg>
+
+    <!-- Top-Right Frosted Silver Pine Branch (Mirrored) -->
+    <svg class="pine-branch absolute -top-2 -right-4 w-48 sm:w-64 md:w-72 h-auto opacity-90 drop-shadow-[0_10px_25px_rgba(0,0,0,0.6)] scale-x-[-1]" viewBox="0 0 280 230" fill="none">
+      <path d="M-10 -10 C40 35, 95 70, 175 95" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M15 0 C35 65, 55 120, 72 190" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M40 20 C85 35, 130 35, 200 28" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+      <g stroke="url(#pineSilverGrad)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M12 10 L36 -2 M12 10 L8 42 M26 22 L56 6 M26 22 L18 56 M42 35 L74 16 M42 35 L32 72 M58 48 L92 26 M58 48 L48 86 M76 58 L112 36 M76 58 L64 98 M95 68 L132 45 M95 68 L84 108 M115 76 L152 54 M115 76 L104 114 M135 83 L172 62 M135 83 L126 118 M156 90 L190 72 M156 90 L148 122 M175 95 L208 82 M175 95 L168 126" />
+        <path d="M24 38 L-4 58 M24 38 L52 56 M32 64 L2 88 M32 64 L64 82 M40 92 L12 120 M40 92 L74 112 M48 118 L22 148 M48 118 L82 138 M56 144 L32 174 M56 144 L88 164 M64 168 L44 198 M64 168 L94 188 M72 190 L58 218 M72 190 L96 212" />
+        <path d="M82 28 L102 4 M82 28 L108 46 M112 31 L132 6 M112 31 L138 50 M142 31 L164 6 M142 31 L166 52 M172 30 L196 8 M172 30 L198 50 M200 28 L226 12 M200 28 L224 46" />
+      </g>
+    </svg>
+
+    <!-- Left Hanging Crimson Bauble -->
+    <div class="pendulum-1 bauble-sm absolute top-0 left-[4%] sm:left-[7%] md:left-[9%] flex flex-col items-center">
+      <div class="w-[1.5px] h-40 sm:h-52 md:h-60 bg-gradient-to-b from-[#c99a83]/80 via-[#e6bca7] to-[#c99a83]"></div>
+      <svg class="w-16 h-20 sm:w-20 sm:h-24 md:w-24 md:h-28 -mt-1 drop-shadow-[0_14px_24px_rgba(200,29,37,0.45)]" viewBox="0 0 100 120">
+        <circle cx="50" cy="10" r="6" fill="none" stroke="url(#roseGoldGrad)" stroke-width="2.8" />
+        <rect x="41" y="15" width="18" height="12" rx="2.5" fill="url(#roseGoldGrad)" />
+        <circle cx="50" cy="68" r="42" fill="url(#crimsonBaubleGrad)" />
+        <circle cx="50" cy="68" r="42" fill="url(#baubleSnowPattern)" />
+        <ellipse cx="35" cy="48" rx="12" ry="7" transform="rotate(-32 35 48)" fill="rgba(255,255,255,0.32)" />
+      </svg>
+    </div>
+
+    <!-- Left Hanging Silver Glitter Bauble -->
+    <div class="pendulum-2 ornament-desktop-only absolute top-0 left-[16%] md:left-[18%] flex flex-col items-center">
+      <div class="w-[1px] h-28 md:h-36 bg-gradient-to-b from-slate-300/60 via-white/80 to-slate-300"></div>
+      <svg class="w-16 h-20 md:w-20 md:h-24 -mt-1 drop-shadow-[0_14px_26px_rgba(255,255,255,0.2)]" viewBox="0 0 100 120">
+        <circle cx="50" cy="10" r="6" fill="none" stroke="url(#roseGoldGrad)" stroke-width="2.5" />
+        <rect x="41" y="15" width="18" height="11" rx="2.5" fill="url(#roseGoldGrad)" />
+        <circle cx="50" cy="68" r="41" fill="url(#silverBaubleGrad)" />
+        <circle cx="50" cy="68" r="41" fill="url(#silverGlitterPattern)" />
+        <ellipse cx="36" cy="48" rx="10" ry="6" transform="rotate(-30 36 48)" fill="rgba(255,255,255,0.42)" />
+      </svg>
+    </div>
+
+    <!-- Left Hanging Intricate Silver Snowflake -->
+    <div class="pendulum-3 ornament-desktop-only absolute top-0 left-[22%] md:left-[25%] flex flex-col items-center opacity-90">
+      <div class="w-[1px] h-64 md:h-72 bg-gradient-to-b from-slate-400/50 via-slate-200/75 to-white"></div>
+      <svg class="w-14 h-14 md:w-16 md:h-16 -mt-1 drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]" viewBox="0 0 100 100" fill="none" stroke="url(#snowflakeGrad)" stroke-width="2.4" stroke-linecap="round">
+        <g transform="translate(50,50)">
+          <path d="M0 -42 V42 M-42 0 H42 M-30 -30 L30 30 M30 -30 L-30 30" />
+          <path d="M-8 -28 L0 -36 L8 -28 M-8 28 L0 36 L8 28 M-28 -8 L-36 0 L-28 8 M28 -8 L36 0 L28 8" />
+          <path d="M-16 -24 L-24 -24 L-24 -16 M16 24 L24 24 L24 16 M24 -16 L24 -24 L16 -24 M-24 16 L-24 24 L-16 24" />
+          <circle cx="0" cy="0" r="8" fill="#141418" stroke="url(#snowflakeGrad)" stroke-width="2" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Right Hanging Crimson Bauble -->
+    <div class="pendulum-4 bauble-sm absolute top-0 right-[4%] sm:right-[7%] md:right-[10%] flex flex-col items-center">
+      <div class="w-[1.5px] h-32 sm:h-40 md:h-48 bg-gradient-to-b from-[#c99a83]/80 via-[#e6bca7] to-[#c99a83]"></div>
+      <svg class="w-16 h-20 sm:w-20 sm:h-24 md:w-24 md:h-28 -mt-1 drop-shadow-[0_14px_24px_rgba(200,29,37,0.45)]" viewBox="0 0 100 120">
+        <circle cx="50" cy="10" r="6" fill="none" stroke="url(#roseGoldGrad)" stroke-width="2.8" />
+        <rect x="41" y="15" width="18" height="12" rx="2.5" fill="url(#roseGoldGrad)" />
+        <circle cx="50" cy="68" r="42" fill="url(#crimsonBaubleGrad)" />
+        <circle cx="50" cy="68" r="42" fill="url(#baubleSnowPattern)" />
+        <ellipse cx="35" cy="48" rx="12" ry="7" transform="rotate(-32 35 48)" fill="rgba(255,255,255,0.32)" />
+      </svg>
+    </div>
+
+    <!-- Right Hanging Silver Glitter Bauble -->
+    <div class="pendulum-1 ornament-desktop-only absolute top-0 right-[16%] md:right-[18%] flex flex-col items-center">
+      <div class="w-[1px] h-52 md:h-60 bg-gradient-to-b from-slate-300/60 via-white/80 to-slate-300"></div>
+      <svg class="w-16 h-20 md:w-20 md:h-24 -mt-1 drop-shadow-[0_14px_26px_rgba(255,255,255,0.2)]" viewBox="0 0 100 120">
+        <circle cx="50" cy="10" r="6" fill="none" stroke="url(#roseGoldGrad)" stroke-width="2.5" />
+        <rect x="41" y="15" width="18" height="11" rx="2.5" fill="url(#roseGoldGrad)" />
+        <circle cx="50" cy="68" r="41" fill="url(#silverBaubleGrad)" />
+        <circle cx="50" cy="68" r="41" fill="url(#silverGlitterPattern)" />
+        <ellipse cx="36" cy="48" rx="10" ry="6" transform="rotate(-30 36 48)" fill="rgba(255,255,255,0.42)" />
+      </svg>
+    </div>
+
+    <!-- Right Hanging Intricate Silver Snowflake -->
+    <div class="pendulum-2 ornament-desktop-only absolute top-0 right-[23%] md:right-[26%] flex flex-col items-center opacity-90">
+      <div class="w-[1px] h-28 md:h-36 bg-gradient-to-b from-slate-400/50 via-slate-200/75 to-white"></div>
+      <svg class="w-12 h-12 md:w-14 md:h-14 -mt-1 drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]" viewBox="0 0 100 100" fill="none" stroke="url(#snowflakeGrad)" stroke-width="2.4" stroke-linecap="round">
+        <g transform="translate(50,50)">
+          <path d="M0 -42 V42 M-42 0 H42 M-30 -30 L30 30 M30 -30 L-30 30" />
+          <path d="M-8 -28 L0 -36 L8 -28 M-8 28 L0 36 L8 28 M-28 -8 L-36 0 L-28 8 M28 -8 L36 0 L28 8" />
+          <circle cx="0" cy="0" r="8" fill="#141418" stroke="url(#snowflakeGrad)" stroke-width="2" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Main Content (ZERO Navigation Menu) -->
+  <main class="relative z-10 flex flex-col items-center">
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[88vh] w-full flex flex-col items-center justify-center px-6 pt-24 pb-12 text-center">
+      <div class="spotlight-hero"></div>
+
+      <p class="uppercase tracking-[0.38em] text-xs sm:text-sm font-medium text-[#d4c4ae] mb-3 sm:mb-4 drop-shadow">
+        FROM AKASH
+      </p>
+
+      <h1 class="flex flex-col items-center leading-none select-none">
+        <span class="font-script text-6xl sm:text-8xl md:text-9xl champagne-shimmer drop-shadow-[0_6px_22px_rgba(232,220,200,0.28)] pr-2">
+          Happy
+        </span>
+        <span class="font-serif-luxury text-4xl sm:text-6xl md:text-7xl font-semibold tracking-[0.14em] text-[#e8dcc8] -mt-2 sm:-mt-4 drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)]">
+          NEW YEAR 2027
+        </span>
+      </h1>
+
+      <div class="flex items-center gap-3 my-6 sm:my-7 opacity-80">
+        <span class="w-12 sm:w-20 h-[1px] bg-gradient-to-r from-transparent to-[#c99a83]"></span>
+        <svg class="w-4 h-4 text-[#e63946]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z" />
+        </svg>
+        <span class="w-12 sm:w-20 h-[1px] bg-gradient-to-l from-transparent to-[#c99a83]"></span>
+      </div>
+
+      <p class="max-w-xl text-sm sm:text-base md:text-lg text-slate-300 font-light leading-relaxed mb-9 sm:mb-10 px-2">
+        Wishing you and your loved ones a sparkling 2027 filled with peace, laughter, good health, and endless new possibilities.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <button
+          id="open-wishes-btn"
+          type="button"
+          class="btn-crimson px-8 py-3.5 rounded-md text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-white cursor-pointer"
+        >
+          Open 3D Wishes
+        </button>
+
+        <button
+          id="fireworks-btn"
+          type="button"
+          class="px-7 py-3.5 rounded-md text-xs sm:text-sm font-medium uppercase tracking-[0.18em] text-[#e8dcc8] border border-white/25 bg-white/5 hover:bg-white/10 hover:border-[#c99a83]/60 backdrop-blur-sm transition-all duration-200 cursor-pointer"
+        >
+          ✨ Launch Fireworks
+        </button>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3D PERSONAL MESSAGE CARDS SECTION -->
+    <section id="wishes-section" class="reveal-on-scroll w-full max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+      <div class="text-center mb-12 sm:mb-14">
+        <p class="uppercase tracking-[0.32em] text-[11px] sm:text-xs text-[#c99a83] mb-2">
+          Personal Collection
+        </p>
+        <h2 class="font-serif-luxury text-3xl sm:text-4xl md:text-5xl text-[#f3ebe0] font-semibold tracking-wide mb-3">
+          3D New Year Wishes
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-lg mx-auto font-light">
+          Hover for subtle 3D depth and tap or click any card to flip it open and read a personal note from Akash.
+        </p>
+
+        <div class="mt-6 flex items-center justify-center gap-3">
+          <button
+            id="flip-all-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium border border-[#c99a83]/45 text-[#e8dcc8] bg-[#141418]/85 hover:bg-[#c81d25]/25 hover:border-[#e63946]/70 transition-all duration-200 cursor-pointer"
+          >
+            Flip All Cards
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Card Responsive 3D Grid -->
+      <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+        <!-- Dynamically rendered via JavaScript -->
+      </div>
+    </section>
+
+    <!-- YEARS OF WISHES (2026 - 2030: 5 SHORT 3D CARDS) -->
+    <section id="years-section" class="reveal-on-scroll relative w-full max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
+      <div class="spotlight-years"></div>
+
+      <div class="relative z-10 text-center mb-10 sm:mb-12">
+        <p class="uppercase tracking-[0.32em] text-[11px] sm:text-xs text-[#c99a83] mb-2">
+          Present &amp; Bright Future
+        </p>
+        <h2 class="font-serif-luxury text-3xl sm:text-4xl md:text-5xl text-[#f3ebe0] font-semibold tracking-wide mb-3">
+          Years of Wishes
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-lg mx-auto font-light">
+          Click any year card to flip it in 3D and reveal a short blessing from Akash.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button
+            id="flip-all-years-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium border border-[#eac672]/50 text-[#f3ebe0] bg-[#141418]/85 hover:bg-[#c81d25]/30 hover:border-[#eac672] transition-all duration-200 cursor-pointer shadow-md"
+          >
+            Flip All Years
+          </button>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-slate-400 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03]">
+            2026 &bull; 2030
+          </span>
+        </div>
+      </div>
+
+      <!-- Responsive Grid of 5 Compact 3D Year Cards (2026–2030) -->
+      <div id="years-grid" class="relative z-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 max-w-5xl mx-auto">
+        <!-- Dynamically rendered via JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Centered Footer -->
+  <footer class="relative z-10 w-full border-t border-white/10 mt-6 py-10 px-6 text-center bg-black/30 backdrop-blur-sm">
+    <div class="max-w-3xl mx-auto flex flex-col items-center gap-2">
+      <p class="font-script text-2xl sm:text-3xl text-[#e8dcc8] tracking-wide">
+        Crafted with friendship &amp; wishes from Akash
+      </p>
+      <p class="text-xs sm:text-sm text-slate-400 tracking-wider mt-1">
+        &copy; 2027 Akash. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Subtle Toast Notification -->
+  <div
+    id="toast-box"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#141418]/95 border border-[#c99a83]/40 text-xs sm:text-sm text-[#f3ebe0] tracking-wide shadow-2xl opacity-0 pointer-events-none translate-y-3"
+  >
+    Happy New Year 2027!
+  </div>
+
+  <script>
+    /* ================================================================
+       1. Personal 3D Message Cards Data (4 Heartfelt Notes from Akash)
+       ================================================================ */
+    const WISH_CARDS = [
+      {
+        number: '01',
+        title: 'Friendship',
+        subtitle: 'Bonds That Last Forever',
+        message:
+          'Thank you for every laugh, late-night talk, and unforgettable memory we shared. In 2027, may our friendship grow even stronger and bring endless smiles to our days.',
+        icon: `
+          <svg class="w-11 h-11 text-[#e8dcc8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>`
+      },
+      {
+        number: '02',
+        title: 'Success & Growth',
+        subtitle: 'Rise Higher in 2027',
+        message:
+          'May every goal you set in 2027 turn into a proud achievement. Keep chasing your dreams fearlessly—brighter doors and exciting milestones are waiting for you.',
+        icon: `
+          <svg class="w-11 h-11 text-[#eac672]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>`
+      },
+      {
+        number: '03',
+        title: 'Health & Happiness',
+        subtitle: 'Peace in Every Season',
+        message:
+          'Wishing you radiant health, calm mornings, and a heart full of genuine happiness. May every month of 2027 treat you kindly and surround you with positive energy.',
+        icon: `
+          <svg class="w-11 h-11 text-[#e63946]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>`
+      },
+      {
+        number: '04',
+        title: 'Gratitude',
+        subtitle: 'Appreciating Every Moment',
+        message:
+          'As we welcome a brand-new chapter, I am truly grateful to have wonderful people like you in my life. Here is to celebrating the little joys and big wins together!',
+        icon: `
+          <svg class="w-11 h-11 text-[#d4d8de]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+          </svg>`
+      }
+    ];
+
+    /* ================================================================
+       2. Years of Wishes Short 3D Cards Data (Strictly 2026–2030)
+       ================================================================ */
+    const YEARS_DATA = [
+      {
+        year: '2026',
+        tag: 'Gratitude',
+        featured: false,
+        line: 'Grateful for the memories made, smiles shared, and strength we carried.'
+      },
+      {
+        year: '2027',
+        tag: '✨ This Year',
+        featured: true,
+        line: 'The big featured year of joy, peace, good health & success! — Akash'
+      },
+      {
+        year: '2028',
+        tag: 'Growth',
+        featured: false,
+        line: 'Wishing you bold growth, exciting journeys, and new adventures.'
+      },
+      {
+        year: '2029',
+        tag: 'Friendship',
+        featured: false,
+        line: 'May lasting peace, warm laughter, and true friendships stay close.'
+      },
+      {
+        year: '2030',
+        tag: 'New Decade',
+        featured: false,
+        line: 'Here is to a bright new decade ahead filled with endless hope.'
+      }
+    ];
+
+    /* ================================================================
+       3. Friends Music Player (Web Audio API Synthesized Melodies)
+       ================================================================ */
+    const FRIENDS_TRACKS = [
+      {
+        title: 'Warm Memories',
+        tempoMs: 520,
+        wave: 'triangle',
+        melody: [
+          523.25, 659.25, 783.99, 659.25,
+          493.88, 587.33, 783.99, 587.33,
+          440.00, 523.25, 659.25, 523.25,
+          392.00, 493.88, 587.33, 523.25
+        ],
+        bass: [261.63, 246.94, 220.00, 196.00]
+      },
+      {
+        title: 'Cheers to Us',
+        tempoMs: 390,
+        wave: 'sine',
+        melody: [
+          392.00, 493.88, 587.33, 783.99,
+          739.99, 659.25, 587.33, 493.88,
+          523.25, 659.25, 783.99, 659.25,
+          587.33, 739.99, 880.00, 783.99
+        ],
+        bass: [196.00, 146.83, 130.81, 146.83]
+      },
+      {
+        title: 'Starlight Friends',
+        tempoMs: 600,
+        wave: 'sine',
+        melody: [
+          349.23, 440.00, 523.25, 659.25,
+          587.33, 523.25, 440.00, 392.00,
+          349.23, 440.00, 587.33, 523.25,
+          440.00, 392.00, 329.63, 349.23
+        ],
+        bass: [174.61, 146.83, 116.54, 130.81]
+      }
+    ];
+
+    let soundEnabled = false;
+    let currentTrackIdx = 0;
+    let melodyStep = 0;
+    let musicInterval = null;
+    let audioCtx = null;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playNote(freq, durationSec, volume = 0.05, waveType = 'sine') {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = waveType;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + durationSec + 0.04);
+      } catch (err) {
+        // Ignore restricted audio errors
+      }
+    }
+
+    function playChime(freq = 660, duration = 0.28) {
+      if (!soundEnabled) return;
+      playNote(freq, duration, 0.045, 'sine');
+    }
+
+    const musicPlayBtn = document.getElementById('music-play-btn');
+    const musicNextBtn = document.getElementById('music-next-btn');
+    const musicIconPlay = document.getElementById('music-icon-play');
+    const musicIconPause = document.getElementById('music-icon-pause');
+    const musicTrackTitle = document.getElementById('music-track-title');
+    const eqBars = document.getElementById('eq-bars');
+
+    function startMusicLoop() {
+      stopMusicLoop();
+      const track = FRIENDS_TRACKS[currentTrackIdx];
+      musicTrackTitle.textContent = track.title;
+
+      const tick = () => {
+        if (!soundEnabled) return;
+        const melodyFreq = track.melody[melodyStep % track.melody.length];
+        playNote(melodyFreq, (track.tempoMs / 1000) * 1.35, 0.05, track.wave);
+
+        if (melodyStep % 4 === 0) {
+          const bassIdx = Math.floor(melodyStep / 4) % track.bass.length;
+          playNote(track.bass[bassIdx], (track.tempoMs / 1000) * 3.8, 0.035, 'triangle');
+        }
+        melodyStep++;
+      };
+
+      tick();
+      musicInterval = setInterval(tick, track.tempoMs);
+    }
+
+    function stopMusicLoop() {
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+    }
+
+    function updateMusicUI() {
+      musicIconPlay.classList.toggle('hidden', soundEnabled);
+      musicIconPause.classList.toggle('hidden', !soundEnabled);
+      eqBars.classList.toggle('eq-playing', soundEnabled);
+      musicTrackTitle.textContent = FRIENDS_TRACKS[currentTrackIdx].title;
+    }
+
+    musicPlayBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) {
+        ensureAudioCtx();
+        startMusicLoop();
+        showToast(`Playing: ${FRIENDS_TRACKS[currentTrackIdx].title} 🎵`);
+      } else {
+        stopMusicLoop();
+        showToast('Friends music paused');
+      }
+      updateMusicUI();
+    });
+
+    musicNextBtn.addEventListener('click', () => {
+      currentTrackIdx = (currentTrackIdx + 1) % FRIENDS_TRACKS.length;
+      melodyStep = 0;
+      soundEnabled = true;
+      ensureAudioCtx();
+      startMusicLoop();
+      updateMusicUI();
+      showToast(`Now playing: ${FRIENDS_TRACKS[currentTrackIdx].title} 🎵`);
+    });
+
+    /* ================================================================
+       4. Render Personal 3D Message Cards & Years of Wishes (2026–2030)
+       ================================================================ */
+    const cardsGrid = document.getElementById('cards-grid');
+    const yearsGrid = document.getElementById('years-grid');
+    let allFlipped = false;
+    let allYearsFlipped = false;
+
+    function renderCards() {
+      cardsGrid.innerHTML = WISH_CARDS.map((card, idx) => `
+        <div class="card-scene" data-card-index="${idx}">
+          <div class="card-tilt-wrapper">
+            <div class="card-flip-inner" role="button" tabindex="0" aria-label="${card.number}: ${card.title}. Click to flip.">
+              <!-- Front Face -->
+              <div class="card-face card-front p-7 flex flex-col items-center justify-between text-center">
+                <div class="corner-glint"></div>
+                <div class="w-full flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#c99a83]">
+                  <span>${card.number}</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#e63946]"></span>
+                </div>
+
+                <div class="my-auto flex flex-col items-center">
+                  <div class="mb-5 transition-transform duration-300">${card.icon}</div>
+                  <h3 class="font-serif-luxury text-2xl text-[#f3ebe0] font-semibold tracking-wide mb-1.5">
+                    ${card.title}
+                  </h3>
+                  <p class="text-xs text-slate-400 tracking-wide font-light">
+                    ${card.subtitle}
+                  </p>
+                </div>
+
+                <div class="w-full pt-4 border-t border-white/10 flex items-center justify-center gap-2 text-[11px] uppercase tracking-[0.2em] text-slate-300">
+                  <span>Click to Flip</span>
+                  <svg class="w-3.5 h-3.5 text-[#c99a83]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="card-face card-back p-7 flex flex-col justify-between text-center">
+                <div class="corner-glint"></div>
+                <div class="text-[11px] uppercase tracking-[0.24em] text-[#e8dcc8]/80">
+                  ${card.number} &bull; ${card.title}
+                </div>
+
+                <p class="font-serif-luxury italic text-[15px] sm:text-base leading-relaxed text-[#f7f0e6] my-auto px-1">
+                  &ldquo;${card.message}&rdquo;
+                </p>
+
+                <div class="pt-4 border-t border-[#c99a83]/25">
+                  <p class="font-script text-2xl text-[#e8dcc8] tracking-wide">
+                    &mdash; With warm wishes, Akash
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.card-scene').forEach((scene) => {
+        const tiltWrapper = scene.querySelector('.card-tilt-wrapper');
+        const flipInner = scene.querySelector('.card-flip-inner');
+
+        const toggleFlip = () => {
+          flipInner.classList.toggle('is-flipped');
+          playChime(740, 0.3);
+          const rect = scene.getBoundingClientRect();
+          spawnFirework(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+        };
+
+        flipInner.addEventListener('click', toggleFlip);
+        flipInner.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFlip();
+          }
+        });
+
+        scene.addEventListener('mousemove', (e) => {
+          const rect = scene.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -9;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 9;
+          tiltWrapper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        scene.addEventListener('mouseleave', () => {
+          tiltWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      });
+    }
+
+    function renderYearsCards() {
+      yearsGrid.innerHTML = YEARS_DATA.map((item) => `
+        <div class="year-scene ${item.featured ? 'year-card-featured' : ''}">
+          <div class="year-tilt">
+            <div class="year-flip-inner" role="button" tabindex="0" aria-label="Year ${item.year}: ${item.tag}. Click to flip.">
+              <!-- Front Face -->
+              <div class="year-face year-front">
+                <div class="corner-glint"></div>
+                <span class="text-[10px] uppercase tracking-[0.22em] ${item.featured ? 'text-[#eac672]' : 'text-[#c99a83]'} mb-1.5 font-medium">
+                  ${item.tag}
+                </span>
+                <span class="font-serif-luxury text-3xl sm:text-4xl font-semibold tracking-wider ${item.featured ? 'text-[#fff7e6]' : 'text-[#e8dcc8]'}">
+                  ${item.year}
+                </span>
+                <span class="mt-2.5 text-[10px] uppercase tracking-[0.18em] text-slate-400">
+                  Tap to flip
+                </span>
+              </div>
+
+              <!-- Back Face -->
+              <div class="year-face year-back">
+                <div class="corner-glint"></div>
+                <span class="text-[10px] uppercase tracking-[0.2em] ${item.featured ? 'text-[#eac672]' : 'text-[#c99a83]'} mb-1.5 font-semibold">
+                  ${item.year} Wish
+                </span>
+                <p class="font-serif-luxury italic text-xs sm:text-[13px] leading-relaxed text-[#f7f0e6]">
+                  &ldquo;${item.line}&rdquo;
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.year-scene').forEach((scene) => {
+        const tilt = scene.querySelector('.year-tilt');
+        const inner = scene.querySelector('.year-flip-inner');
+        const isFeatured = scene.classList.contains('year-card-featured');
+
+        const toggleYearFlip = () => {
+          inner.classList.toggle('is-flipped');
+          playChime(isFeatured ? 880 : 659.25, 0.3);
+          const rect = scene.getBoundingClientRect();
+          spawnFirework(rect.left + rect.width / 2, rect.top + rect.height / 2, isFeatured ? 36 : 20);
+        };
+
+        inner.addEventListener('click', toggleYearFlip);
+        inner.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleYearFlip();
+          }
+        });
+
+        scene.addEventListener('mousemove', (e) => {
+          const rect = scene.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -10;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 10;
+          tilt.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        scene.addEventListener('mouseleave', () => {
+          tilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      });
+    }
+
+    /* ================================================================
+       5. Buttons, Smooth Scroll, Scroll Reveal & Toast Feedback
+       ================================================================ */
+    const openWishesBtn = document.getElementById('open-wishes-btn');
+    const fireworksBtn = document.getElementById('fireworks-btn');
+    const flipAllBtn = document.getElementById('flip-all-btn');
+    const flipAllYearsBtn = document.getElementById('flip-all-years-btn');
+    const wishesSection = document.getElementById('wishes-section');
+    const toastBox = document.getElementById('toast-box');
+    let toastTimer = null;
+
+    function showToast(text) {
+      toastBox.textContent = text;
+      toastBox.classList.remove('opacity-0', 'translate-y-3');
+      toastBox.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.add('opacity-0', 'translate-y-3');
+        toastBox.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    openWishesBtn.addEventListener('click', () => {
+      launchCelebrationSalvo();
+      wishesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Tap any card to read Akash’s personal message');
+    });
+
+    fireworksBtn.addEventListener('click', () => {
+      playChime(880, 0.4);
+      launchCelebrationSalvo();
+      showToast('Cheers to a sparkling 2027! ✨');
+    });
+
+    flipAllBtn.addEventListener('click', () => {
+      allFlipped = !allFlipped;
+      document.querySelectorAll('.card-flip-inner').forEach((card) => {
+        card.classList.toggle('is-flipped', allFlipped);
+      });
+      flipAllBtn.textContent = allFlipped ? 'Reset All Cards' : 'Flip All Cards';
+      playChime(allFlipped ? 783.99 : 523.25, 0.35);
+      if (allFlipped) {
+        launchCelebrationSalvo();
+      }
+    });
+
+    flipAllYearsBtn.addEventListener('click', () => {
+      allYearsFlipped = !allYearsFlipped;
+      document.querySelectorAll('.year-flip-inner').forEach((card) => {
+        card.classList.toggle('is-flipped', allYearsFlipped);
+      });
+      flipAllYearsBtn.textContent = allYearsFlipped ? 'Reset All Years' : 'Flip All Years';
+      playChime(allYearsFlipped ? 783.99 : 523.25, 0.38);
+      if (allYearsFlipped) {
+        launchCelebrationSalvo();
+        showToast('Every year holds a wish from Akash ✨');
+      }
+    });
+
+    // Click anywhere on the background to launch a mini firework spark burst
+    document.addEventListener('click', (e) => {
+      const interactive = e.target.closest('button, a, .card-flip-inner, .year-flip-inner');
+      if (interactive) return;
+      spawnFirework(e.clientX, e.clientY, 26);
+      playChime(587.33 + Math.random() * 260, 0.22);
+    });
+
+    function initScrollReveal() {
+      const targets = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      targets.forEach((el) => observer.observe(el));
+    }
+
+    /* ================================================================
+       6. Twinkling Starlight, Micro-Sparkles & Firework Burst Canvas
+       ================================================================ */
+    const canvas = document.getElementById('festive-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    const stars = [];
+    const sparkles = [];
+    const fireworkParticles = [];
+
+    const FIREWORK_COLORS = ['#e63946', '#f3ebe0', '#eac672', '#c99a83', '#d4d8de'];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    function initAmbientParticles() {
+      stars.length = 0;
+      sparkles.length = 0;
+
+      const starCount = Math.min(90, Math.floor((window.innerWidth * window.innerHeight) / 14000));
+      for (let i = 0; i < starCount; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.4 + 0.4,
+          alpha: Math.random() * 0.7 + 0.2,
+          speed: Math.random() * 0.015 + 0.005,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      for (let i = 0; i < 34; i++) {
+        sparkles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.5 + 0.6,
+          vy: Math.random() * 0.45 + 0.18,
+          vx: (Math.random() - 0.5) * 0.28,
+          alpha: Math.random() * 0.55 + 0.15
+        });
+      }
+    }
+
+    function spawnFirework(x, y, count = 48) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = Math.random() * 4.4 + 1.4;
+        fireworkParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.018 + 0.012,
+          size: Math.random() * 2.2 + 1,
+          color: FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)]
+        });
+      }
+    }
+
+    function launchCelebrationSalvo() {
+      const positions = [
+        { x: width * 0.25, y: height * 0.28 },
+        { x: width * 0.75, y: height * 0.26 },
+        { x: width * 0.5, y: height * 0.22 }
+      ];
+      positions.forEach((pos, idx) => {
+        setTimeout(() => spawnFirework(pos.x, pos.y, 52), idx * 180);
+      });
+    }
+
+    let time = 0;
+    function animate() {
+      time += 1;
+      ctx.clearRect(0, 0, width, height);
+
+      for (const s of stars) {
+        const twinkle = s.alpha * (0.55 + 0.45 * Math.sin(time * s.speed + s.phase));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(240, 244, 250, ${twinkle})`;
+        ctx.fill();
+      }
+
+      for (const p of sparkles) {
+        p.y += p.vy;
+        p.x += p.vx;
+        if (p.y > height + 6) {
+          p.y = -6;
+          p.x = Math.random() * width;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(232, 220, 200, ${p.alpha})`;
+        ctx.fill();
+      }
+
+      for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+        const f = fireworkParticles[i];
+        f.x += f.vx;
+        f.y += f.vy;
+        f.vy += 0.045;
+        f.vx *= 0.985;
+        f.alpha -= f.decay;
+
+        if (f.alpha <= 0) {
+          fireworkParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
+        ctx.fillStyle = f.color;
+        ctx.globalAlpha = Math.max(0, f.alpha);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initAmbientParticles();
+    });
+
+    window.onload = () => {
+      resizeCanvas();
+      initAmbientParticles();
+      renderCards();
+      renderYearsCards();
+      initScrollReveal();
+      animate();
+      setTimeout(() => spawnFirework(width * 0.5, height * 0.25, 36), 450);
+    };
+  </script>
+</body>
+</html>
+```
